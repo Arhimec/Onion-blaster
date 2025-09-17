@@ -1,0 +1,177 @@
+[
+  {
+    "score": 1015,
+    "level": 4,
+    "enemies_destroyed": 31,
+    "user_address": "io",
+    "timestamp": "2025-09-11T14:12:35.296Z"
+  },
+  {
+    "score": 310,
+    "level": 3,
+    "enemies_destroyed": 6,
+    "user_address": "re",
+    "timestamp": "2025-09-11T15:50:02.322Z"
+  },
+  {
+    "score": 265,
+    "level": 2,
+    "enemies_destroyed": 7,
+    "user_address": "qw",
+    "timestamp": "2025-09-11T15:51:25.006Z"
+  },
+  {
+    "score": 1445,
+    "level": 5,
+    "enemies_destroyed": 45,
+    "user_address": "qw",
+    "timestamp": "2025-09-11T15:52:17.157Z"
+  },
+  {
+    "score": 660,
+    "level": 3,
+    "enemies_destroyed": 20,
+    "user_address": "qw",
+    "timestamp": "2025-09-11T15:53:54.991Z"
+  },
+  {
+    "score": 735,
+    "level": 3,
+    "enemies_destroyed": 23,
+    "user_address": "qw",
+    "timestamp": "2025-09-11T15:54:43.307Z"
+  },
+  {
+    "score": 7510,
+    "level": 20,
+    "enemies_destroyed": 262,
+    "user_address": "qw",
+    "timestamp": "2025-09-11T17:30:08.328Z"
+  },
+  {
+    "score": 765,
+    "level": 3,
+    "enemies_destroyed": 23,
+    "user_address": "raw",
+    "timestamp": "2025-09-11T18:52:26.008Z"
+  },
+  {
+    "score": 770,
+    "level": 5,
+    "enemies_destroyed": 16,
+    "user_address": "raw",
+    "timestamp": "2025-09-11T18:53:44.942Z"
+  },
+  {
+    "score": 625,
+    "level": 5,
+    "enemies_destroyed": 11,
+    "user_address": "raw",
+    "timestamp": "2025-09-11T18:56:20.028Z"
+  },
+  {
+    "score": 20455,
+    "level": 36,
+    "enemies_destroyed": 693,
+    "user_address": "we",
+    "timestamp": "2025-09-12T12:14:41.843Z"
+  },
+  {
+    "score": 845,
+    "level": 3,
+    "enemies_destroyed": 25,
+    "user_address": "qwe",
+    "timestamp": "2025-09-12T13:04:05.188Z"
+  },
+  {
+    "score": 1650,
+    "level": 5,
+    "enemies_destroyed": 50,
+    "user_address": "admin",
+    "timestamp": "2025-09-12T14:32:22.789Z"
+  },
+  {
+    "score": 2085,
+    "level": 10,
+    "enemies_destroyed": 51,
+    "user_address": "admin",
+    "timestamp": "2025-09-12T15:17:51.431Z"
+  },
+  {
+    "score": 6260,
+    "level": 20,
+    "enemies_destroyed": 182,
+    "user_address": "admin",
+    "timestamp": "2025-09-12T15:28:12.954Z"
+  },
+  {
+    "score": 14115,
+    "level": 30,
+    "enemies_destroyed": 457,
+    "user_address": "admin",
+    "timestamp": "2025-09-12T17:07:48.259Z"
+  },
+  {
+    "score": 13060,
+    "level": 20,
+    "enemies_destroyed": 443,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T07:56:13.101Z"
+  },
+  {
+    "score": 6555,
+    "level": 13,
+    "enemies_destroyed": 208,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T08:20:24.141Z"
+  },
+  {
+    "score": 6615,
+    "level": 26,
+    "enemies_destroyed": 153,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T08:36:58.509Z"
+  },
+  {
+    "score": 2335,
+    "level": 6,
+    "enemies_destroyed": 75,
+    "user_address": "erd13n03l3nndty29uqrrzdvz9kx7065dc42qqc4z9ft6fjan6932x7svate2d",
+    "timestamp": "2025-09-16T08:56:19.262Z"
+  },
+  {
+    "score": 235,
+    "level": 1,
+    "enemies_destroyed": 9,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T14:21:48.742Z"
+  },
+  {
+    "score": 14620,
+    "level": 38,
+    "enemies_destroyed": 419,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T14:38:10.187Z"
+  },
+  {
+    "score": 5635,
+    "level": 20,
+    "enemies_destroyed": 142,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T15:20:15.422Z"
+  },
+  {
+    "score": 2015,
+    "level": 10,
+    "enemies_destroyed": 45,
+    "user_address": "admin",
+    "timestamp": "2025-09-16T15:32:29.653Z"
+  },
+  {
+    "score": 2015,
+    "level": 10,
+    "enemies_destroyed": 45,
+    "user_address": "admin",
+    "timestamp": "2025-09-17T06:44:19.408Z"
+  }
+]

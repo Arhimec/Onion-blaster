@@ -1,0 +1,255 @@
+/* =========================
+   Global / Base
+========================= */
+:root {
+  --bg: #050914;
+  --panel: #1a1a1a;
+  --panel-2: #111;
+  --border: #333;
+  --border-soft: #444;
+  --text: #fff;
+  --muted: #cfcfcf;
+  --accent: #5ac8fa;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================
+   Header / HUD
+========================= */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem 1rem;
+  background: var(--panel-2);
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.stats { display: flex; gap: 1rem; flex-wrap: wrap; }
+.stats span { opacity: .95; }
+
+.controls { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+
+.btn {
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #474747;
+  padding: .45rem .75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+}
+.btn:hover  { background: #343434; border-color: #5a5a5a; }
+.btn:active { transform: translateY(1px); }
+.address {
+  min-width: 240px;
+  background: #1c1c1c;
+  color: #fff;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: .45rem .6rem;
+}
+
+main { display: flex; justify-content: center; padding: .75rem; }
+#game { width: 100%; max-width: 1200px; }
+
+/* =========================
+   Modals (shared)
+========================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal.hidden { display: none; }
+
+.modal-card {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+.modal-card h2, .modal-card h3 { margin: 0 0 12px; }
+.modal-actions {
+  margin-top: 12px;
+  text-align: right;
+  display: flex;
+  gap: .5rem;
+  justify-content: flex-end;
+}
+
+/* =========================
+   Leaderboard Modal (fixed size + scrollable content)
+========================= */
+.modal-card--leaderboard {
+  width: 900px;
+  max-width: 95vw;
+  height: 480px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-card--leaderboard .modal-scroll {
+  flex: 1 1 auto;
+  overflow: auto;
+  margin: .5rem 0 .75rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  background: rgba(0,0,0,0.18);
+  padding: .5rem;
+}
+.modal-card--leaderboard .modal-actions { flex: 0 0 auto; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  border: 1px solid var(--border-soft);
+  padding: .45rem .5rem;
+  text-align: left;
+  font-size: 14px;
+}
+#leaderboardTable thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(20,20,30,0.95);
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+/* =========================
+   Settings Modal — tidy 3-column grid, scroll content, actions pinned
+========================= */
+#settingsModal .modal-card {
+  width: 960px;
+  max-width: 96vw;
+  max-height: 85vh;
+  overflow: hidden;                 /* keep card fixed; inner grid scrolls */
+  display: flex;
+  flex-direction: column;
+}
+#settingsModal .modal-card > .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 14px 16px;
+  flex: 1 1 auto;                   /* fill the card */
+  overflow: auto;                   /* scroll only this area */
+  padding-right: 6px;               /* room for scrollbar */
+}
+#settingsModal .grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #e6e6e6;
+}
+#settingsModal .grid input[type="number"],
+#settingsModal .grid input[type="text"],
+#settingsModal .grid input[type="file"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #3a3a3a;
+  background: #141414;
+  color: #f5f5f5;
+  outline: none;
+}
+#settingsModal .grid input[type="number"]:focus,
+#settingsModal .grid input[type="text"]:focus,
+#settingsModal .grid input[type="file"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(90,200,250,.22);
+}
+#settingsModal .grid label.checkbox {            /* fallback if :has() unsupported */
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+#settingsModal .hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#settingsModal .modal-actions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex: 0 0 auto;                   /* stay visible while content scrolls */
+}
+
+/* =========================
+   Game Over modal small tweaks
+========================= */
+#gameOverModal .table th { width: 160px; }
+
+/* =========================
+   Virtual Joysticks (mobile)
+========================= */
+.vj {
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(2px);
+  bottom: 18px;
+  z-index: 900;
+  display: none;                    /* hidden on desktop by default */
+}
+.vj-left  { left: 18px; }
+.vj-right { right: 18px; }
+.vj .vj-stick {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 48px; height: 48px;
+  transform: translate(-50%,-50%);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Show sticks on coarse pointers (touch) */
+@media (pointer: coarse) {
+  .vj { display: block; }
+}
+
+/* =========================
+   Responsive tweaks
+========================= */
+@media (max-width: 1100px) {
+  #settingsModal .modal-card { width: 92vw; }
+  #settingsModal .modal-card > .grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .controls { gap: .4rem; }
+  .address { min-width: 180px; }
+  #settingsModal .modal-card { width: 94vw; }
+  #settingsModal .modal-card > .grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-card--leaderboard {
+    width: 95vw;
+    height: 70vh;
+  }
+}

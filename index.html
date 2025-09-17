@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <title>Onion Blaster</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Vendor + Settings -->
+  <script src="vendor/phaser.min.js"></script>
+  <script src="src/settings.js"></script>
+</head>
+<body>
+  <!-- Header / HUD -->
+  <header class="topbar">
+    <div class="stats">
+      <span>Score: <strong id="statScore">0</strong></span>
+      <span>Level: <strong id="statLevel">1</strong></span>
+      <span>Enemies: <strong id="statEnemies">0</strong></span>
+      <span>Lives: <strong id="statLives">0</strong></span>
+    </div>
+    <div class="controls">
+      <button id="btnPlay" class="btn">▶ Play</button>
+      <button id="btnRestart" class="btn">⟳ Restart</button>
+      <button id="btnSettings" class="btn">⚙ Settings</button>
+      <button id="btnLeaderboard" class="btn">🏆 Leaderboard</button>
+      <button id="btnQuit" class="btn">✖ Quit</button>
+      <input id="userAddress" class="address" placeholder="Your address (required)"/>
+    </div>
+  </header>
+
+  <!-- Game Mount -->
+  <main><div id="game"></div></main>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboardModal" class="modal hidden">
+    <div class="modal-card modal-card--leaderboard">
+      <h3>Leaderboard</h3>
+      <div class="modal-scroll">
+        <table class="table" id="leaderboardTable">
+          <thead>
+            <tr><th>Score</th><th>Level</th><th>Enemies</th><th>User</th><th>When</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button id="lb_refresh" class="btn">Refresh</button>
+        <button id="lb_close" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (admin only) -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Game Settings</h3>
+      <div class="grid">
+        <!-- Gameplay -->
+        <label>Starting lives <input id="s_lives" type="number" min="1" max="20" value="3"></label>
+        <label>Enemy count <input id="s_enemyCount" type="number" min="1" max="300" value="10"></label>
+        <label>Enemy speed <input id="s_enemySpeed" type="number" min="10" max="2000" value="120"></label>
+        <label>Speed growth <input id="s_enemyGrowth" type="number" step="0.01" min="1" max="3" value="1.08"></label>
+        <label>Onions per level <input id="s_onions" type="number" min="0" max="300" value="8"></label>
+        <label>Onion move <input id="s_onionMove" type="checkbox"></label>
+        <label>Onion speed <input id="s_onionSpeed" type="number" min="0" max="600" value="80"></label>
+        <label>Proximity alert <input id="s_prox" type="checkbox" checked></label>
+        <label>Proximity radius <input id="s_radius" type="number" min="20" max="1000" value="140"></label>
+
+        <!-- Shooting -->
+        <label>Bullet speed <input id="s_bspeed" type="number" min="50" max="4000" value="520"></label>
+        <label>Fire cooldown (ms) <input id="s_cool" type="number" min="50" max="1000" value="180"></label>
+        <label>Bullet width <input id="s_bwidth" type="number" min="1" max="64" value="4"></label>
+        <label>Bullet height <input id="s_bheight" type="number" min="1" max="64" value="4"></label>
+
+        <!-- Spawning -->
+        <label>Min enemy spawn distance <input id="s_minSpawn" type="number" min="0" max="1000" value="160"></label>
+        <label>Mini-boss revives <input id="s_bossRevives" type="number" min="0" max="50" value="10"></label>
+
+        <!-- Fire pattern -->
+        <label>Starting fire pattern (°)
+          <input id="s_firePattern" type="text" placeholder="e.g. 0 or 0,15,-15" value="0">
+        </label>
+
+        <!-- Asset uploads -->
+        <label>Background image <input id="s_bg_file" type="file" accept="image/*"></label>
+        <label>Player image <input id="s_player_file" type="file" accept="image/*"></label>
+        <label>Enemy image <input id="s_enemy_file" type="file" accept="image/*"></label>
+        <label>Onion image <input id="s_onion_file" type="file" accept="image/*"></label>
+        <label>Golden onion image <input id="s_gold_file" type="file" accept="image/*"></label>
+        <label>Dark tomato image <input id="s_tomato_file" type="file" accept="image/*"></label>
+        <label>Mini-boss image <input id="s_boss_file" type="file" accept="image/*"></label>
+      </div>
+      <div class="hint">Uploads save on server. Click <b>Apply</b> then <b>Restart</b> to use them.</div>
+      <div class="modal-actions">
+        <button id="s_apply" class="btn">Apply</button>
+        <button id="s_close" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameOverModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Game Over</h2>
+      <div id="go_results" class="results">
+        <table class="table"><tbody>
+          <tr><th>Score</th><td id="go_score">0</td></tr>
+          <tr><th>Level</th><td id="go_level">1</td></tr>
+          <tr><th>Enemies Destroyed</th><td id="go_enemies">0</td></tr>
+          <tr><th>User</th><td id="go_user"></td></tr>
+          <tr><th>Time</th><td id="go_time"></td></tr>
+        </tbody></table>
+      </div>
+      <div class="modal-actions">
+        <button id="go_playAgain" class="btn">▶ Play Again</button>
+        <button id="go_quit" class="btn">✖ Quit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Admin Login</h3>
+      <div class="grid">
+        <label>Username <input id="login_user" type="text" placeholder="admin"></label>
+        <label>Password <input id="login_pass" type="password" placeholder="nothing"></label>
+      </div>
+      <div class="modal-actions">
+        <button id="login_ok" class="btn">Login</button>
+        <button id="login_close" class="btn">Close</button>
+      </div>
+      <div class="hint">Settings are restricted (default: admin / nothing).</div>
+    </div>
+  </div>
+
+  <!-- Virtual Joysticks -->
+  <div id="vj-left" class="vj vj-left"><div class="vj-stick"></div></div>
+  <div id="vj-right" class="vj vj-right"><div class="vj-stick"></div></div>
+
+  <!-- App scripts -->
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
